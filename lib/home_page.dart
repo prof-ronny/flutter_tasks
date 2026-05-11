@@ -10,9 +10,29 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  //area de estado onde ficam as variaveis que controlam o comportamento da tela
   final TextEditingController controller = TextEditingController();
   List<Map<String, dynamic>> tarefas = [];
 
+  //area de metodos onde ficam as funcoes que controlam o comportamento da tela
+  Future<void> buscarTarefas() async {
+    final response = await http.get(Uri.parse('https://SEU-ENDPOINT/tasks'));
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      setState(() {
+        tarefas = List<Map<String, dynamic>>.from(data);
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    buscarTarefas();
+  }
+
+  //area de ciclo de vida onde ficam os metodos que controlam o ciclo de vida da tela
   @override
   Widget build(BuildContext context) {
     return Scaffold(
