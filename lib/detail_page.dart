@@ -12,7 +12,7 @@ class DetailPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Detalhe')),
       body: Center(
         child: Hero(
-          tag: tarefa['id'],
+          tag: tarefa['_id'],
           child: Material(
             color: Colors.transparent,
             child: Text(tarefa['title'], style: const TextStyle(fontSize: 32)),
