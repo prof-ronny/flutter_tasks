@@ -16,7 +16,9 @@ class _HomePageState extends State<HomePage> {
 
   //area de metodos onde ficam as funcoes que controlam o comportamento da tela
   Future<void> buscarTarefas() async {
-    final response = await http.get(Uri.parse('https://SEU-ENDPOINT/tasks'));
+    final response = await http.get(
+      Uri.parse('https://api-tarefas-da37.onrender.com/tasks'),
+    );
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
@@ -28,7 +30,7 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> adicionarTarefa(String titulo) async {
     await http.post(
-      Uri.parse('https://SEU-ENDPOINT/tasks'),
+      Uri.parse('https://api-tarefas-da37.onrender.com/tasks'),
       headers: {'Content-Type': 'application/json'},
       body: json.encode({'title': titulo, 'done': false}),
     );
@@ -80,7 +82,7 @@ class _HomePageState extends State<HomePage> {
                 final tarefa = tarefas[index];
                 return ListTile(
                   title: Hero(
-                    tag: tarefa['id'],
+                    tag: tarefa['_id'],
                     child: Material(
                       color: Colors.transparent,
                       child: Text(tarefa['title'] ?? ''),
