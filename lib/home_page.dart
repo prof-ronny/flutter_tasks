@@ -26,6 +26,17 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Future<void> adicionarTarefa(String titulo) async {
+    await http.post(
+      Uri.parse('https://SEU-ENDPOINT/tasks'),
+      headers: {'Content-Type': 'application/json'},
+      body: json.encode({'title': titulo, 'done': false}),
+    );
+
+    controller.clear();
+    buscarTarefas();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -51,7 +62,14 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
-                IconButton(icon: const Icon(Icons.add), onPressed: () {}),
+                IconButton(
+                  icon: const Icon(Icons.add),
+                  onPressed: () {
+                    if (controller.text.isNotEmpty) {
+                      adicionarTarefa(controller.text);
+                    }
+                  },
+                ),
               ],
             ),
           ),
