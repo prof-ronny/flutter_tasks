@@ -78,7 +78,19 @@ class _HomePageState extends State<HomePage> {
               itemCount: tarefas.length,
               itemBuilder: (context, index) {
                 final tarefa = tarefas[index];
-                return ListTile(title: Text(tarefa['title'] ?? ''));
+                return ListTile(
+                  title: Hero(
+                    tag: tarefa['id'],
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Text(tarefa['title'] ?? ''),
+                    ),
+                  ),
+
+                  onTap: () {
+                    Navigator.pushNamed(context, '/detail', arguments: tarefa);
+                  },
+                );
               },
             ),
           ),
