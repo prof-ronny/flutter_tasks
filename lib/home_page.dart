@@ -86,6 +86,11 @@ class _HomePageState extends State<HomePage> {
                       child: Text(tarefa['title'] ?? ''),
                     ),
                   ),
+                  trailing: Icon(
+                    tarefa['done'] == true
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                  ),
 
                   onTap: () {
                     Navigator.pushNamed(context, '/detail', arguments: tarefa);
